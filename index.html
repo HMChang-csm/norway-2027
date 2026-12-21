@@ -151,7 +151,7 @@
     <p class="sub">本行程手冊含私人訂位資訊，請輸入家族通關密碼以解鎖瀏覽。</p>
     <form id="unlockForm" autocomplete="off">
       <div class="input-wrap">
-        <input id="pwd" type="password" placeholder="請輸入通關密碼" autocomplete="current-password" autofocus required />
+        <input id="pwd" type="password" placeholder="請輸入通關密碼" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus required />
         <button type="button" id="togglePwd" class="toggle-btn" aria-label="顯示或隱藏密碼">👁️</button>
       </div>
       <label class="remember">
@@ -165,9 +165,9 @@
 
   <script>
     (function () {
-      const PAYLOAD_URL = "./payload.enc?v=6879286d15";
+      const PAYLOAD_URL = "./payload.enc?v=14a60e17ee";
       const ITERATIONS = 250000;
-      const STORAGE_KEY = "norway2027_unlock_pwd";
+      const STORAGE_KEY = "trip_handbook_unlock_key";
 
       const form = document.getElementById("unlockForm");
       const pwdInput = document.getElementById("pwd");
