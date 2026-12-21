@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Norway 2027｜手機好讀版</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --card: rgba(17, 24, 46, 0.78);
+      --border: rgba(139, 92, 246, 0.28);
+      --purple: #8b5cf6;
+      --ice: #38bdf8;
+      --mint: #34d399;
+      --rose: #fb7185;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 80% 55% at 20% 10%, rgba(52, 211, 153, 0.22), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 85% 15%, rgba(139, 92, 246, 0.28), transparent 60%),
+        radial-gradient(ellipse 70% 60% at 50% 95%, rgba(56, 189, 248, 0.16), transparent 60%),
+        var(--bg);
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 26px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--mint);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #f8fafc 10%, #bae6fd 55%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+    .input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 14px 46px 14px 16px;
+      font-size: 16px;
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--ice);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 6px;
+      line-height: 1;
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+    button.submit {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #38bdf8);
+      border: none;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    button.submit:active { transform: scale(0.99); }
+    button.submit:disabled { opacity: 0.6; cursor: wait; }
+    .status {
+      min-height: 22px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      text-align: center;
+      color: var(--ice);
+    }
+    .status.error { color: var(--rose); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">🔒 AES-256 端對端加密保護</div>
+    <h1>2027 冬季北歐極光自駕<br><span style='font-size:15px;font-weight:700;opacity:0.9;'>📱 手機好讀版</span></h1>
+    <p class="sub">本行程手冊含私人訂位資訊，請輸入家族通關密碼以解鎖瀏覽。</p>
+    <form id="unlockForm" autocomplete="off">
+      <div class="input-wrap">
+        <input id="pwd" type="password" placeholder="請輸入通關密碼" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus required />
+        <button type="button" id="togglePwd" class="toggle-btn" aria-label="顯示或隱藏密碼">👁️</button>
+      </div>
+      <label class="remember">
+        <input type="checkbox" id="remember" checked />
+        在此裝置記住密碼（下次開啟自動解鎖）
+      </label>
+      <button type="submit" id="submitBtn" class="submit">解鎖行程手冊</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      const PAYLOAD_URL = "./payload.enc?v=aa5e980f7d";
+      const ITERATIONS = 250000;
+      const STORAGE_KEY = "trip_handbook_unlock_key";
+
+      const form = document.getElementById("unlockForm");
+      const pwdInput = document.getElementById("pwd");
+      const toggleBtn = document.getElementById("togglePwd");
+      const rememberBox = document.getElementById("remember");
+      const submitBtn = document.getElementById("submitBtn");
+      const statusEl = document.getElementById("status");
+
+      let cachedBuf = null;
+
+      toggleBtn.addEventListener("click", () => {
+        const isPwd = pwdInput.type === "password";
+        pwdInput.type = isPwd ? "text" : "password";
+        toggleBtn.textContent = isPwd ? "🙈" : "👁️";
+      });
+
+      function setStatus(msg, isError) {
+        statusEl.textContent = msg;
+        statusEl.className = isError ? "status error" : "status";
+      }
+
+      async function fetchPayload() {
+        if (cachedBuf) return cachedBuf;
+        setStatus("正在載入加密手冊…", false);
+        const res = await fetch(PAYLOAD_URL, { cache: "force-cache" });
+        if (!res.ok) throw new Error("無法下載手冊檔案 (HTTP " + res.status + ")");
+        cachedBuf = await res.arrayBuffer();
+        return cachedBuf;
+      }
+
+      async function decryptAndOpen(password, isAuto) {
+        const cleanPwd = password.trim();
+        if (!cleanPwd) return;
+        submitBtn.disabled = true;
+        try {
+          if (!window.crypto || !window.crypto.subtle) {
+            throw new Error("目前瀏覽器不支援 HTTPS Web Crypto 解密");
+          }
+          const buf = await fetchPayload();
+          setStatus("正在驗證密碼並解密…", false);
+
+          const bytes = new Uint8Array(buf);
+          const salt = bytes.slice(0, 16);
+          const iv = bytes.slice(16, 28);
+          const ciphertext = bytes.slice(28);
+
+          const enc = new TextEncoder();
+          const baseKey = await crypto.subtle.importKey(
+            "raw",
+            enc.encode(cleanPwd),
+            "PBKDF2",
+            false,
+            ["deriveKey"]
+          );
+          const aesKey = await crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt, iterations: ITERATIONS, hash: "SHA-256" },
+            baseKey,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["decrypt"]
+          );
+          const decrypted = await crypto.subtle.decrypt(
+            { name: "AES-GCM", iv },
+            aesKey,
+            ciphertext
+          );
+
+          if (rememberBox.checked) {
+            try { localStorage.setItem(STORAGE_KEY, cleanPwd); } catch (_) {}
+          } else {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          }
+
+          const html = new TextDecoder("utf-8").decode(decrypted);
+          document.open();
+          document.write(html);
+          document.close();
+        } catch (err) {
+          submitBtn.disabled = false;
+          if (isAuto) {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            setStatus("先前儲存的密碼已失效，請重新輸入。", true);
+          } else if (err && err.name === "OperationError") {
+            setStatus("密碼錯誤，請再試一次。", true);
+            pwdInput.focus();
+            pwdInput.select();
+          } else {
+            setStatus("解鎖失敗：" + (err && err.message ? err.message : "請重試"), true);
+          }
+        }
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        decryptAndOpen(pwdInput.value, false);
+      });
+
+      // Support ?logout=1 to clear saved password
+      if (new URLSearchParams(location.search).get("logout") === "1") {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      } else {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            pwdInput.value = saved;
+            decryptAndOpen(saved, true);
+          }
+        } catch (_) {}
+      }
+    })();
+  </script>
+</body>
+</html>
